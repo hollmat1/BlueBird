@@ -1,5 +1,6 @@
 ﻿using bbApi.App.Models;
 using bbApi.App.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Identity.Web;
 using System.Net;
@@ -8,6 +9,7 @@ using System.Net;
 
 namespace bbApi.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class MSGraphController : ControllerBase
@@ -78,7 +80,7 @@ namespace bbApi.Controllers
         [ProducesResponseType(typeof(GroupDTO), (int)HttpStatusCode.OK)]
         public async Task<IActionResult> Delete(string id)
         {
-            graphService.DeleteGroupAsync(id);
+            await graphService.DeleteGroupAsync(id);
             return Ok();
         }
     }

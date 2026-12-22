@@ -75,7 +75,7 @@ namespace bbApi.App.Services
         {
             var user = await graphServiceClient.Users.Request().Filter($"userprincipalname eq '{UserPrincipalName}'").WithAppOnly().GetAsync();
 
-            if (user == null)
+            if (user.Count == 0)
                 return default(UserDTO?);
 
             return mapper.Map<UserDTO>(user.First());

@@ -16,6 +16,7 @@ namespace bbApi.App.Models
             CreateMap<NewGroupDTO, Group>();
             CreateMap<UserDTO, User>();
 
+            CreateMap<Application, ApplicationDTO>();
             CreateMap<ApplicationDTO, Application>();
             CreateMap<NewApplicationDTO, Application>();
         }
