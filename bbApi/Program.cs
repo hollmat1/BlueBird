@@ -13,7 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
 //               .AddMicrosoftIdentityWebApp(builder.Configuration.GetSection("AzureAd"))
 //                   .EnableTokenAcquisitionToCallDownstreamApi(options => builder.Configuration.Bind("AzureAd", options), initialScopes);
 
-builder.Services.AddAuthentication()
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
           .AddMicrosoftIdentityWebApi(builder.Configuration.GetSection("AzureAd"),
                                       JwtBearerDefaults.AuthenticationScheme)
           .EnableTokenAcquisitionToCallDownstreamApi()
@@ -40,8 +40,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-//app.UseAuthentication();
-//app.UseAuthorization();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapControllers();
 

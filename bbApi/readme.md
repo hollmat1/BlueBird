@@ -4,6 +4,10 @@ dotnet user-secrets init
 dotnet user-secrets set "AzureAd:ClientId" "12345"
 dotnet user-secrets set "AzureAd:ClientSecret" "12345"
 
+All /api/msgraph endpoints need a bearer token for this API. The groups endpoints also
+need the `Groups.Admin` app role: define it on the API's Entra app registration, then
+assign it to users/groups (or client apps) under the matching Enterprise application.
+
 /groups/<adminunitname>
 X add group to admin unit
 X move group to admin unit

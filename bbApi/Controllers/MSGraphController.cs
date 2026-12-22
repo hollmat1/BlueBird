@@ -1,5 +1,6 @@
 ﻿using bbApi.App.Models;
 using bbApi.App.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Identity.Web;
 using System.Net;
@@ -8,10 +9,14 @@ using System.Net;
 
 namespace bbApi.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class MSGraphController : ControllerBase
     {
+        // App role defined on the API's Entra app registration
+        private const string GroupsAdminRole = "Groups.Admin";
+
         private readonly IADGraphGroupsService graphService;
         private readonly ITokenAcquisition tokenaquisition;
 
@@ -36,6 +41,7 @@ namespace bbApi.Controllers
 
         // GET: api/<MSGraphController>
         [HttpGet("groups/{DisplayName}")]
+        [Authorize(Roles = GroupsAdminRole)]
         [ProducesResponseType(typeof(GroupDTO), 200)]
         public async Task<IActionResult> GetGroupAsync(string DisplayName)
         {
@@ -50,6 +56,7 @@ namespace bbApi.Controllers
 
         // POST api/<MSGraphController>
         [HttpPost("groups")]
+        [Authorize(Roles = GroupsAdminRole)]
         [ProducesResponseType(typeof(GroupDTO), (int)HttpStatusCode.Created)]
         public async Task<IActionResult> PostCreateGroup([FromBody] NewGroupDTO newGroup)
         {
@@ -59,6 +66,7 @@ namespace bbApi.Controllers
 
         // POST api/<MSGraphController>
         [HttpPost("groups/{GroupId}/members")]
+        [Authorize(Roles = GroupsAdminRole)]
         [ProducesResponseType(typeof(GroupDTO), (int)HttpStatusCode.Created)]
         public async Task<IActionResult> PostAddMember(string GroupId, [FromBody] string memberid)
         {
@@ -68,6 +76,7 @@ namespace bbApi.Controllers
 
         // PUT api/<MSGraphController>/5
         [HttpPut("groups/{id}")]
+        [Authorize(Roles = GroupsAdminRole)]
         public void Put(string id, [FromBody] string value)
         {
 
@@ -75,10 +84,11 @@ namespace bbApi.Controllers
 
         // DELETE api/<MSGraphController>/5
         [HttpDelete("groups/{id}")]
+        [Authorize(Roles = GroupsAdminRole)]
         [ProducesResponseType(typeof(GroupDTO), (int)HttpStatusCode.OK)]
         public async Task<IActionResult> Delete(string id)
         {
-            graphService.DeleteGroupAsync(id);
+            await graphService.DeleteGroupAsync(id);
             return Ok();
         }
     }
